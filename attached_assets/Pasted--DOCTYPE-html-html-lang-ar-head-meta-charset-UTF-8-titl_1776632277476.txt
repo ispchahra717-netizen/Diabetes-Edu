@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>رفيقة السكري</title>
+  <style>
+    body { font-family: Arial, sans-serif; direction: rtl; text-align: right; font-size: 18px; }
+    section { margin: 20px 0; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+    h2 { color: #2c3e50; }
+    button { margin: 5px; padding: 8px; font-size: 16px; }
+    .green { color: green; }
+    .red { color: red; }
+    #controls { margin: 10px; }
+  </style>
+</head>
+<body>
+  <h1>رفيقة السكري</h1>
+
+  <!-- Font size controls -->
+  <div id="controls">
+    <button onclick="changeFontSize(2)">🔎 تكبير الخط</button>
+    <button onclick="changeFontSize(-2)">🔍 تصغير الخط</button>
+  </div>
+
+  <!-- 1. Objectifs personnalisés -->
+  <section>
+    <h2>🎯 الأهداف الشخصية</h2>
+    <p>هدف السكر: <span class="green">0.8 – 1.2 g/L</span></p>
+    <p>هدف HbA1c: <span class="red">7%</span></p>
+    <p>هدف الوزن (اختياري)</p>
+  </section>
+
+  <!-- 2. Suivi glycémie -->
+  <section>
+    <h2>📊 متابعة السكر</h2>
+    <label>أدخل قياس اليوم:</label>
+    <input type="number" id="glycemia" step="0.1"> g/L
+    <button onclick="addMeasurement()">إضافة</button>
+    <div id="history"></div>
+  </section>
+
+  <!-- 3. Rappels intelligents -->
+  <section>
+    <h2>🔔 تذكيرات ذكية</h2>
+    <ul>
+      <li>💊 دواء</li>
+      <li>🩸 قياس السكر</li>
+      <li>🚶‍♀️ نشاط بدني</li>
+      <li>💧 شرب الماء</li>
+    </ul>
+  </section>
+
+  <!-- 4. Scanner dossier médical -->
+  <section>
+    <h2>📷 تحميل ملف طبي</h2>
+    <input type="file" accept="image/*">
+    <p>يمكنك تصوير ordonnance أو تحليل وحفظه في ملفك.</p>
+  </section>
+
+  <!-- 5. ETP simplifiée -->
+  <section>
+    <h2>📚 التثقيف الصحي المبسط</h2>
+    <p>ما هو السكري؟</p>
+    <p>أعراض نقص السكر (Hypo): تعرق، رجفة، جوع شديد.</p>
+    <p>أعراض ارتفاع السكر (Hyper): عطش، كثرة التبول، تعب.</p>
+    <p>ماذا تفعل في الطوارئ؟ تناول السكر → انتظر → أعد القياس.</p>
+    <p>التغذية: صور بسيطة لأطعمة صحية.</p>
+  </section>
+
+  <!-- 6. Urgence -->
+  <section>
+    <h2>🚨 الطوارئ</h2>
+    <button onclick="alert('تناول قطعة سكر، انتظر 15 دقيقة، ثم أعد القياس.')">
+      ماذا أفعل عند نقص السكر؟
+    </button>
+  </section>
+
+  <!-- 7. Test rapide -->
+  <section>
+    <h2>🧠 اختبار سريع</h2>
+    <p>هل تعرف أعراض نقص السكر؟</p>
+    <button onclick="alert('الأعراض: تعرق، رجفة، جوع شديد، دوخة.')">عرض الإجابة</button>
+  </section>
+
+  <!-- 8. Contact -->
+  <section>
+    <h2>👩‍⚕️ الاتصال</h2>
+    <button onclick="alert('الاتصال بالطبيب...')">📞 مكالمة</button>
+    <button onclick="alert('إرسال رسالة للطبيب...')">✉️ رسالة</button>
+  </section>
+
+  <!-- 9. Conseils personnalisés -->
+  <section>
+    <h2>🍽️ نصائح شخصية</h2>
+    <p>تجنبي السكريات السريعة.</p>
+    <p>اشربي الماء بانتظام.</p>
+  </section>
+
+  <!-- 10. Problème réel -->
+  <section>
+    <h2>📍 مشكلة حقيقية</h2>
+    <button onclick="alert('نسيت الدواء')">نسيت الدواء</button>
+    <button onclick="alert('أشعر بمَرض')">أشعر بمَرض</button>
+  </section>
+
+  <script>
+    let history = [];
+    function addMeasurement() {
+      const value = document.getElementById('glycemia').value;
+      if(value) {
+        history.push(value);
+        document.getElementById('history').innerHTML = "القيم: " + history.join(", ");
+      }
+    }
+
+    function changeFontSize(delta) {
+      const body = document.body;
+      const style = window.getComputedStyle(body, null).getPropertyValue('font-size');
+      const currentSize = parseFloat(style);
+      body.style.fontSize = (currentSize + delta) + "px";
+    }
+  </script>
+</body>
+</html>

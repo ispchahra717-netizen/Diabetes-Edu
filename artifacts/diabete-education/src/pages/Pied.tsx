@@ -1,23 +1,17 @@
 import { Layout } from "@/components/Layout";
 import { InfoCardGroup } from "@/components/InfoCard";
-import { SpeakButton } from "@/components/SpeakButton";
+import { speakSentence } from "@/hooks/useSpeech";
 
 const definitionText =
-  "قدم السكري هي مضاعفة خطيرة وين الجروح الصغيرة تولي كبيرة وما تبرىش بسهولة بسبب ارتفاع السكر في الدم.";
-
-const causesText =
-  "ضعف الدورة الدموية في الرجلين. نقص الإحساس في الرجلين. الجروح الصغيرة اللي ما تتعالجش مليح وتولي كبيرة. ارتفاع السكر في الدم اللي يخلي الجروح ما تبرىش.";
-const symptomsText =
-  "جروح ما تبرىش، انتفاخ، احمرار، أو حتى تقرحات في الرجل.";
-const preventionText =
-  "لازم تغسل رجليك كل يوم، تفحصهم مليح، تلبس صباط مريح، وما تمشيش حافي.";
+  "قدم السكري هي مضاعفة خطيرة. الجروح الصغيرة تولي كبيرة وما تبرىش بسهولة بسبب ارتفاع السكر في الدم.";
 
 const cards = [
   {
     id: "causes",
     icon: "🔍",
     label: "الأسباب",
-    contentText: causesText,
+    contentText:
+      "أسباب قدم السكري: ضعف الدورة الدموية في الرجلين، نقص الإحساس بسبب تلف الأعصاب، والجروح الصغيرة التي لا تلتئم بسبب ارتفاع السكر في الدم.",
     content: (
       <ul className="space-y-2">
         <li>ضعف الدورة الدموية في الرجلين.</li>
@@ -31,18 +25,30 @@ const cards = [
     id: "symptoms",
     icon: "⚠️",
     label: "الأعراض",
-    contentText: symptomsText,
+    contentText:
+      "أعراض قدم السكري: جروح لا تلتئم، انتفاخ، احمرار، أو تقرحات في القدم، مع فقدان الإحساس أو الشعور بوخز.",
     content: (
-      <p>الأعراض: جروح ما تبرىش، انتفاخ، احمرار، أو حتى تقرحات في الرجل.</p>
+      <ul className="space-y-2">
+        <li>جروح ما تبرىش.</li>
+        <li>انتفاخ واحمرار حول الجرح.</li>
+        <li>تقرحات في الرجل.</li>
+        <li>فقدان الإحساس أو وخز في القدمين.</li>
+      </ul>
     ),
   },
   {
     id: "prevention",
     icon: "🛡️",
     label: "الوقاية",
-    contentText: preventionText,
+    contentText:
+      "الوقاية من قدم السكري: اغسل رجليك كل يوم وافحصهم بعناية، لبس صباط مريح، ولا تمشي حافي حتى داخل البيت.",
     content: (
-      <p>الوقاية: لازم تغسل رجليك كل يوم، تفحصهم مليح، تلبس صباط مريح، وما تمشيش حافي.</p>
+      <ul className="space-y-2">
+        <li>اغسل رجليك كل يوم بالماء الدافئ.</li>
+        <li>فحص رجليك كل يوم على أي جروح أو تغيرات.</li>
+        <li>لبس صباط مريح ومريح على القدم.</li>
+        <li className="text-red-400">ما تمشيش حافي حتى في الدار.</li>
+      </ul>
     ),
   },
 ];
@@ -52,27 +58,23 @@ export default function Pied() {
     <Layout title="قدم السكري" backHref="/conseils">
       <div className="space-y-5">
         <div className="bg-card border border-card-border rounded-2xl p-5 text-sm leading-relaxed text-foreground/90">
-          <div className="flex items-start justify-between gap-3">
-            <p>{definitionText}</p>
-            <SpeakButton text={definitionText} className="mt-0.5" />
-          </div>
+          <p>
+            {definitionText}{" "}
+            <button
+              type="button"
+              onClick={() => speakSentence(definitionText, "ar")}
+              className="inline text-base hover:opacity-70 transition-opacity"
+              title="استمع"
+            >
+              🔊
+            </button>
+          </p>
         </div>
 
         <InfoCardGroup cards={cards} />
 
-        <div className="bg-card border border-card-border rounded-2xl overflow-hidden">
-          <div className="p-5 border-b border-border">
-            <h3 className="font-bold text-base text-foreground">فيديو توضيحي</h3>
-          </div>
-          <div className="p-5">
-            <div className="bg-secondary/50 rounded-xl flex items-center justify-center h-40 text-muted-foreground text-sm">
-              <p>الفيديو غير متاح حالياً</p>
-            </div>
-          </div>
-        </div>
-
         <div className="bg-card border border-card-border rounded-2xl p-5">
-          <h3 className="font-bold text-base mb-3 text-foreground">نصائح للعناية بالقدمين</h3>
+          <h3 className="font-bold text-base mb-3 text-foreground">نصائح يومية للعناية بالقدمين</h3>
           <ul className="space-y-2 text-sm text-foreground/90">
             <li className="flex items-start gap-2">
               <span className="text-emerald-400 mt-0.5">✓</span>
@@ -88,7 +90,7 @@ export default function Pied() {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-emerald-400 mt-0.5">✓</span>
-              <span>لبس صباط مريح ومريح على القدم</span>
+              <span>لبس صباط مريح ومناسب للقدم</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-red-400 mt-0.5">✗</span>
