@@ -1,4 +1,8 @@
 import { Layout } from "@/components/Layout";
+import { SpeakButton } from "@/components/SpeakButton";
+
+const generalTipsText =
+  "حاول تاكل وجبات صغيرة ومقسمة طول النهار. نقص السكر والحلويات. زيد في الخضرة والفواكه. شرب الماء بزاف. تجنب الأكل المقلي والدهون المشبعة. اختار الحبوب الكاملة بدل المكررة.";
 
 const recipes = [
   {
@@ -38,7 +42,10 @@ export default function Regime() {
     <Layout title="الريجيم" backHref="/conseils">
       <div className="space-y-5">
         <div className="bg-card border border-card-border rounded-2xl p-5">
-          <h2 className="text-base font-bold mb-4 text-foreground">نصائح عامة</h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-base font-bold text-foreground">نصائح عامة</h2>
+            <SpeakButton text={generalTipsText} />
+          </div>
           <ul className="space-y-2">
             {generalTips.map((tip, i) => (
               <li key={i} className="flex items-start gap-2 text-sm text-foreground/90">
@@ -58,7 +65,10 @@ export default function Regime() {
                 data-testid={`recipe-card-${i}`}
                 className={`p-4 rounded-xl border ${r.bg} ${r.border}`}
               >
-                <h3 className={`font-bold text-sm mb-2 ${r.color}`}>{r.name}</h3>
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className={`font-bold text-sm ${r.color}`}>{r.name}</h3>
+                  <SpeakButton text={r.name + ". " + r.desc} />
+                </div>
                 <p className="text-sm text-foreground/85 leading-relaxed">{r.desc}</p>
               </div>
             ))}

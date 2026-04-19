@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { SpeakButton } from "@/components/SpeakButton";
 
 const steps = [
   {
@@ -48,13 +49,16 @@ export default function Insuline() {
           <div
             key={i}
             data-testid={`step-card-${i}`}
-            className={`flex gap-4 bg-card border border-card-border rounded-2xl p-5 ${i % 2 === 0 ? "" : ""}`}
+            className="flex gap-4 bg-card border border-card-border rounded-2xl p-5"
           >
             <div className={`shrink-0 w-10 h-10 rounded-xl ${step.bg} border ${step.border} flex items-center justify-center`}>
               <span className={`text-sm font-bold ${step.color}`}>{step.num}</span>
             </div>
             <div className="flex-1">
-              <h3 className={`font-bold text-sm mb-1.5 ${step.color}`}>{step.title}</h3>
+              <div className="flex items-center justify-between mb-1.5">
+                <h3 className={`font-bold text-sm ${step.color}`}>{step.title}</h3>
+                <SpeakButton text={step.title + ". " + step.desc} />
+              </div>
               <p className="text-sm text-foreground/85 leading-relaxed">{step.desc}</p>
             </div>
           </div>

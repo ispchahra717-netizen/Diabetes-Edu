@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { SpeakButton } from "@/components/SpeakButton";
 
 const woundCards = [
   {
@@ -35,15 +36,21 @@ const woundCards = [
   },
 ];
 
+const warningText =
+  "روح للطبيب إذا الجرح ما تبراش بعد أسبوعين، أو إذا ظهر احمرار أو انتفاخ، أو إذا خرج صديد، أو إذا أحسست بحرارة أو ألم شديد.";
+
 export default function Plaies() {
   return (
     <Layout title="التعامل مع الجروح" backHref="/conseils">
       <div className="space-y-4">
         <div className="bg-card border border-card-border rounded-2xl p-5">
-          <p className="text-sm text-foreground/90 leading-relaxed">
-            مريض السكري لازم يعامل الجروح بعناية خاصة لأن ارتفاع السكر يبطئ من عملية الشفاء
-            ويزيد خطر العدوى.
-          </p>
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-sm text-foreground/90 leading-relaxed">
+              مريض السكري لازم يعامل الجروح بعناية خاصة لأن ارتفاع السكر يبطئ من عملية الشفاء
+              ويزيد خطر العدوى.
+            </p>
+            <SpeakButton text="مريض السكري لازم يعامل الجروح بعناية خاصة لأن ارتفاع السكر يبطئ من عملية الشفاء ويزيد خطر العدوى." />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3">
@@ -54,8 +61,11 @@ export default function Plaies() {
               className={`flex gap-4 p-4 rounded-2xl border ${card.bg} ${card.border}`}
             >
               <span className="text-2xl shrink-0">{card.icon}</span>
-              <div>
-                <h3 className={`font-bold text-sm mb-1.5 ${card.color}`}>{card.title}</h3>
+              <div className="flex-1">
+                <div className="flex items-center justify-between mb-1.5">
+                  <h3 className={`font-bold text-sm ${card.color}`}>{card.title}</h3>
+                  <SpeakButton text={card.title + ". " + card.desc} />
+                </div>
                 <p className="text-sm text-foreground/85 leading-relaxed">{card.desc}</p>
               </div>
             </div>
@@ -63,7 +73,10 @@ export default function Plaies() {
         </div>
 
         <div className="bg-card border border-card-border rounded-2xl p-5">
-          <h3 className="font-bold text-base mb-3 text-foreground">متى تروح للطبيب؟</h3>
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-bold text-base text-foreground">متى تروح للطبيب؟</h3>
+            <SpeakButton text={warningText} />
+          </div>
           <ul className="space-y-2 text-sm">
             <li className="flex items-start gap-2 text-red-400">
               <span className="mt-0.5">⚠</span>

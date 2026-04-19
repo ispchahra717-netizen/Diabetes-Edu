@@ -1,11 +1,23 @@
 import { Layout } from "@/components/Layout";
 import { InfoCardGroup } from "@/components/InfoCard";
+import { SpeakButton } from "@/components/SpeakButton";
+
+const definitionText =
+  "قدم السكري هي مضاعفة خطيرة وين الجروح الصغيرة تولي كبيرة وما تبرىش بسهولة بسبب ارتفاع السكر في الدم.";
+
+const causesText =
+  "ضعف الدورة الدموية في الرجلين. نقص الإحساس في الرجلين. الجروح الصغيرة اللي ما تتعالجش مليح وتولي كبيرة. ارتفاع السكر في الدم اللي يخلي الجروح ما تبرىش.";
+const symptomsText =
+  "جروح ما تبرىش، انتفاخ، احمرار، أو حتى تقرحات في الرجل.";
+const preventionText =
+  "لازم تغسل رجليك كل يوم، تفحصهم مليح، تلبس صباط مريح، وما تمشيش حافي.";
 
 const cards = [
   {
     id: "causes",
     icon: "🔍",
     label: "الأسباب",
+    contentText: causesText,
     content: (
       <ul className="space-y-2">
         <li>ضعف الدورة الدموية في الرجلين.</li>
@@ -19,6 +31,7 @@ const cards = [
     id: "symptoms",
     icon: "⚠️",
     label: "الأعراض",
+    contentText: symptomsText,
     content: (
       <p>الأعراض: جروح ما تبرىش، انتفاخ، احمرار، أو حتى تقرحات في الرجل.</p>
     ),
@@ -27,6 +40,7 @@ const cards = [
     id: "prevention",
     icon: "🛡️",
     label: "الوقاية",
+    contentText: preventionText,
     content: (
       <p>الوقاية: لازم تغسل رجليك كل يوم، تفحصهم مليح، تلبس صباط مريح، وما تمشيش حافي.</p>
     ),
@@ -38,10 +52,10 @@ export default function Pied() {
     <Layout title="قدم السكري" backHref="/conseils">
       <div className="space-y-5">
         <div className="bg-card border border-card-border rounded-2xl p-5 text-sm leading-relaxed text-foreground/90">
-          <p>
-            قدم السكري هي مضاعفة خطيرة وين الجروح الصغيرة تولي كبيرة وما تبرىش بسهولة
-            بسبب ارتفاع السكر في الدم.
-          </p>
+          <div className="flex items-start justify-between gap-3">
+            <p>{definitionText}</p>
+            <SpeakButton text={definitionText} className="mt-0.5" />
+          </div>
         </div>
 
         <InfoCardGroup cards={cards} />
