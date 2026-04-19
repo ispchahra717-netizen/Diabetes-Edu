@@ -123,6 +123,11 @@ export default function Home() {
         </div>
       </main>
 
+      <footer className="border-t border-border py-4 text-center text-xs text-muted-foreground space-y-1 bg-background/60">
+        <p>Final Year Project - Paramedical Student</p>
+        <p>University of Mostaganem - 2026</p>
+      </footer>
+
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent dir="rtl" className="bg-card border-card-border text-foreground max-w-sm">
           <DialogHeader>

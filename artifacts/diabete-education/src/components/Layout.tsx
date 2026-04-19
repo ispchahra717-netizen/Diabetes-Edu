@@ -36,6 +36,10 @@ export function Layout({ children, title, backHref, showHeader = true }: LayoutP
       <main className="container mx-auto max-w-3xl px-4 py-6">
         {children}
       </main>
+      <footer className="border-t border-border mt-6 py-4 text-center text-xs text-muted-foreground space-y-1 bg-background/60">
+        <p>Final Year Project - Paramedical Student</p>
+        <p>University of Mostaganem - 2026</p>
+      </footer>
     </div>
   );
 }
