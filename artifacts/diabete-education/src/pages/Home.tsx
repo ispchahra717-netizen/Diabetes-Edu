@@ -125,7 +125,7 @@ export default function Home() {
 
       <footer className="border-t border-border py-4 text-center text-xs text-muted-foreground space-y-1 bg-background/60">
         <p>Final Year Project - Paramedical Student</p>
-        <p>University of Mostaganem - 2026</p>
+        <p>inspm - 2026</p>
       </footer>
 
       <Dialog open={open} onOpenChange={setOpen}>
