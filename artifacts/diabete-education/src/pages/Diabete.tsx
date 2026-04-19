@@ -5,21 +5,12 @@ import { SpeakButton } from "@/components/SpeakButton";
 const definitionText =
   "السكري هو مرض مزمن وين السكر يبقى عالي في الدم على خاطر الجسم ما يقدرش يستعمل الأنسولين. الأنسولين يخدم كيما المفتاح لي يحل الكبدة ويخزن فيها السكر الزايد فالدم، وإذا ما يخدمش مليح السكر يبقى طالع.";
 
-const typesText =
-  "النوع الأول: يبان بكري، الجسم ما يفرزش أنسولين، لازم حقن أنسولين طول الحياة. النوع الثاني: يجي غالباً مع الكبر وزيادة الوزن، الجسم يفرز أنسولين بصح ما يخدمش مليح. سكري الحمل: يبان عند بعض النساء في الحمل ويختفي بعد الولادة.";
-const symptomsText =
-  "العطش بزاف. التبول بزاف. نقصان الوزن بلا سبب. تعب وإرهاق. تشوش في النظر. جروح ما تبرىش بسهولة.";
-const complicationsText =
-  "مشاكل في العينين حتى فقدان البصر. مشاكل في الكلاوي. مشاكل في القلب والشرايين. مشاكل في الأعصاب والقدمين.";
-const preventionText =
-  "نقصان الوزن إذا كان زائد. ممارسة الرياضة بانتظام. أكل صحي ومتوازن. مراقبة السكر في الدم بانتظام. متابعة الطبيب بانتظام.";
-
 const cards = [
   {
     id: "types",
     icon: "🔍",
     label: "أنواع السكري",
-    contentText: typesText,
+    contentText: "النوع الأول: يبان بكري، الجسم ما يفرزش أنسولين، لازم حقن أنسولين طول الحياة. النوع الثاني: يجي غالباً مع الكبر وزيادة الوزن، الجسم يفرز أنسولين بصح ما يخدمش مليح. سكري الحمل: يبان عند بعض النساء في الحمل ويختفي بعد الولادة.",
     content: (
       <ul className="space-y-2">
         <li>النوع الأول: يبان بكري، الجسم ما يفرزش أنسولين، لازم حقن أنسولين طول الحياة.</li>
@@ -32,7 +23,7 @@ const cards = [
     id: "symptoms",
     icon: "⚠️",
     label: "الأعراض",
-    contentText: symptomsText,
+    contentText: "العطش بزاف. التبول بزاف. نقصان الوزن بلا سبب. تعب وإرهاق. تشوش في النظر. جروح ما تبرىش بسهولة.",
     content: (
       <ul className="space-y-2">
         <li>العطش بزاف.</li>
@@ -48,7 +39,7 @@ const cards = [
     id: "complications",
     icon: "🚨",
     label: "المضاعفات",
-    contentText: complicationsText,
+    contentText: "مشاكل في العينين حتى فقدان البصر. مشاكل في الكلاوي. مشاكل في القلب والشرايين. مشاكل في الأعصاب والقدمين.",
     content: (
       <ul className="space-y-2">
         <li>مشاكل في العينين (حتى فقدان البصر).</li>
@@ -62,7 +53,7 @@ const cards = [
     id: "prevention",
     icon: "🛡️",
     label: "الوقاية",
-    contentText: preventionText,
+    contentText: "نقصان الوزن إذا كان زائد. ممارسة الرياضة بانتظام. أكل صحي ومتوازن. مراقبة السكر في الدم بانتظام. متابعة الطبيب بانتظام.",
     content: (
       <ul className="space-y-2">
         <li>نقصان الوزن إذا كان زائد.</li>
@@ -80,10 +71,10 @@ export default function Diabete() {
     <Layout title="ماهو السكري" backHref="/">
       <div className="space-y-5">
         <div className="bg-card border border-card-border rounded-2xl p-5 text-sm leading-relaxed text-foreground/90">
-          <div className="flex items-start justify-between gap-3">
-            <p>{definitionText}</p>
-            <SpeakButton text={definitionText} className="mt-0.5" />
-          </div>
+          <p>
+            {definitionText}{" "}
+            <SpeakButton text={definitionText} />
+          </p>
         </div>
 
         <InfoCardGroup cards={cards} />
