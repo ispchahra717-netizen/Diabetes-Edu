@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Bell, Lightbulb, Phone, BookOpen, Activity } from "lucide-react";
+import { Bell, Lightbulb, Phone, BookOpen, Activity, Brain, AlertTriangle, Target, HelpCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -54,6 +54,42 @@ const MAIN_CARDS = [
     bg: "bg-violet-400/10",
     border: "border-violet-400/20",
     hoverBorder: "hover:border-violet-400/50",
+  },
+  {
+    href: "/quiz",
+    icon: <Brain size={36} />,
+    label: "اختبار سريع",
+    color: "text-pink-400",
+    bg: "bg-pink-400/10",
+    border: "border-pink-400/20",
+    hoverBorder: "hover:border-pink-400/50",
+  },
+  {
+    href: "/urgence",
+    icon: <AlertTriangle size={36} />,
+    label: "الطوارئ",
+    color: "text-red-400",
+    bg: "bg-red-400/10",
+    border: "border-red-400/20",
+    hoverBorder: "hover:border-red-400/50",
+  },
+  {
+    href: "/objectifs",
+    icon: <Target size={36} />,
+    label: "الأهداف الشخصية",
+    color: "text-emerald-400",
+    bg: "bg-emerald-400/10",
+    border: "border-emerald-400/20",
+    hoverBorder: "hover:border-emerald-400/50",
+  },
+  {
+    href: "/probleme",
+    icon: <HelpCircle size={36} />,
+    label: "مشكلة حقيقية",
+    color: "text-orange-400",
+    bg: "bg-orange-400/10",
+    border: "border-orange-400/20",
+    hoverBorder: "hover:border-orange-400/50",
   },
 ];
 

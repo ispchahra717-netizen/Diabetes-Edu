@@ -13,6 +13,10 @@ import Pied from "@/pages/Pied";
 import Regime from "@/pages/Regime";
 import Insuline from "@/pages/Insuline";
 import Plaies from "@/pages/Plaies";
+import Quiz from "@/pages/Quiz";
+import Urgence from "@/pages/Urgence";
+import Objectifs from "@/pages/Objectifs";
+import Probleme from "@/pages/Probleme";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -30,6 +34,10 @@ function Router() {
       <Route path="/regime" component={Regime} />
       <Route path="/insuline" component={Insuline} />
       <Route path="/plaies" component={Plaies} />
+      <Route path="/quiz" component={Quiz} />
+      <Route path="/urgence" component={Urgence} />
+      <Route path="/objectifs" component={Objectifs} />
+      <Route path="/probleme" component={Probleme} />
       <Route component={NotFound} />
     </Switch>
   );
