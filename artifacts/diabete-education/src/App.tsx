@@ -17,6 +17,7 @@ import Quiz from "@/pages/Quiz";
 import Urgence from "@/pages/Urgence";
 import Objectifs from "@/pages/Objectifs";
 import Probleme from "@/pages/Probleme";
+import DossierMedical from "@/pages/DossierMedical";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -38,6 +39,7 @@ function Router() {
       <Route path="/urgence" component={Urgence} />
       <Route path="/objectifs" component={Objectifs} />
       <Route path="/probleme" component={Probleme} />
+      <Route path="/dossier" component={DossierMedical} />
       <Route component={NotFound} />
     </Switch>
   );

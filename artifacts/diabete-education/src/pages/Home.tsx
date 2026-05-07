@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Bell, Lightbulb, Phone, BookOpen, Activity, Brain, AlertTriangle, Target, HelpCircle } from "lucide-react";
+import { Bell, Lightbulb, Phone, BookOpen, Activity, Brain, AlertTriangle, Target, HelpCircle, FolderOpen } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -90,6 +90,15 @@ const MAIN_CARDS = [
     bg: "bg-orange-400/10",
     border: "border-orange-400/20",
     hoverBorder: "hover:border-orange-400/50",
+  },
+  {
+    href: "/dossier",
+    icon: <FolderOpen size={36} />,
+    label: "الملف الطبي",
+    color: "text-sky-400",
+    bg: "bg-sky-400/10",
+    border: "border-sky-400/20",
+    hoverBorder: "hover:border-sky-400/50",
   },
 ];
 
