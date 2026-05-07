@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Link } from "wouter";
 import { ChevronRight } from "lucide-react";
+import { useFontSize } from "@/hooks/useFontSize";
 
 interface LayoutProps {
   children: ReactNode;
@@ -10,10 +11,12 @@ interface LayoutProps {
 }
 
 export function Layout({ children, title, backHref, showHeader = true }: LayoutProps) {
+  const { increase, decrease } = useFontSize();
+
   return (
     <div className="min-h-screen bg-background text-foreground" dir="rtl">
       {showHeader && (
-        <header className="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-background/80 backdrop-blur border-b border-border">
+        <header className="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-background/80 backdrop-blur border-b border-border gap-2">
           {backHref ? (
             <Link href={backHref}>
               <button
@@ -27,10 +30,29 @@ export function Layout({ children, title, backHref, showHeader = true }: LayoutP
           ) : (
             <div />
           )}
+
           {title && (
-            <h1 className="text-base font-bold text-foreground">{title}</h1>
+            <h1 className="text-base font-bold text-foreground flex-1 text-center">{title}</h1>
           )}
-          {!backHref && <div />}
+
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={increase}
+              title="تكبير الخط"
+              className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors text-base"
+            >
+              🔎
+            </button>
+            <button
+              type="button"
+              onClick={decrease}
+              title="تصغير الخط"
+              className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors text-base"
+            >
+              🔍
+            </button>
+          </div>
         </header>
       )}
       <main className="container mx-auto max-w-3xl px-4 py-6">
